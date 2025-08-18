@@ -61,7 +61,7 @@ function gridCreate(squareNumber) {
     
     
     document.addEventListener("touchmove", (e) => {
-        const square = box.target.closest(".squareDiv");
+        
         let oldRGB = window.getComputedStyle(square).backgroundColor;
         let oldColor = oldRGB.match(/\d+/g).map(Number);
         oldColor = oldColor.map(s => Math.max(s-10, 0));
@@ -70,6 +70,7 @@ function gridCreate(squareNumber) {
         const touch = e.touches[0];
         const square = document.elementFromPoint(touch.clientX, touch.clientY).closest(".squareDiv");
         if (square) square.style.backgroundColor = `rgb(${oldColor[0]}, ${oldColor[1]}, ${oldColor[2]})`;
+        
     }, { passive: false });
     
     document.addEventListener("mousemove", (box) => {
