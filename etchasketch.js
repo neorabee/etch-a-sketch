@@ -49,9 +49,19 @@ function gridCreate(squareNumber) {
         divContainer.appendChild(squareDiv);
     }
 
+    document.addEventListener("mousedown", () => {
+        isDragging = true;
+    })
+    
     document.addEventListener("mousemove", (box) => {
+        
         const square = box.target.closest(".squareDiv");
         if (square) square.classList.add('squareColor')
+        if (isDragging) {
+            square.classList.add('squareColor')
+        }
+
+        
 
     })
 
