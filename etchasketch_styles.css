@@ -13,6 +13,7 @@
 .squareDiv.squareColor {
 
     background-color: rgb(255, 189, 189);
+    border-width: 1px;
 
 }
 
@@ -21,7 +22,6 @@
     display:flex;
     flex-wrap: wrap;
     gap: 2px;
-    background-colour: black;
 
 }
 
