@@ -60,34 +60,33 @@ function gridCreate(squareNumber) {
     square.classList.add('squareColor')
     
     
-    document.addEventListener("touchmove", (e) => {
-        
+    document.addEventListener("mousemove", (e) => {
+        if (!isDragging) return;
+    
+        const square = document.elementFromPoint(e.clientX, e.clientY)?.closest(".squareDiv");
+        if (!square) return;
+    
         let oldRGB = window.getComputedStyle(square).backgroundColor;
         let oldColor = oldRGB.match(/\d+/g).map(Number);
-        oldColor = oldColor.map(s => Math.max(s-10, 0));
-        e.preventDefault();
-        if (!isDragging) return;
-        const touch = e.touches[0];
-        const square = document.elementFromPoint(touch.clientX, touch.clientY).closest(".squareDiv");
-        if (square) square.style.backgroundColor = `rgb(${oldColor[0]}, ${oldColor[1]}, ${oldColor[2]})`;
-        
-    }, { passive: false });
+        oldColor = oldColor.map(s => Math.max(s - 10, 0));
     
-    document.addEventListener("mousemove", (box) => {
-        const square = box.target.closest(".squareDiv");
-        let oldRGB1 = window.getComputedStyle(square).backgroundColor;
-        let oldColor1 = oldRGB1.match(/\d+/g).map(Number);
-        oldColor1 = oldColor1.map(s => Math.max(s-10, 0));
-        
-        
-        if (square) square.style.backgroundColor = `rgb(${oldColor1[0]}, ${oldColor1[1]}, ${oldColor1[2]})`;
-        if (isDragging) {
-            
-        }
-
-        
-
-    })
+        square.style.backgroundColor = `rgb(${oldColor[0]}, ${oldColor[1]}, ${oldColor[2]})`;
+    });
+    
+    document.addEventListener("touchmove", (e) => {
+        if (!isDragging) return;
+        e.preventDefault();
+    
+        const touch = e.touches[0];
+        const square = document.elementFromPoint(touch.clientX, touch.clientY)?.closest(".squareDiv");
+        if (!square) return;
+    
+        let oldRGB = window.getComputedStyle(square).backgroundColor;
+        let oldColor = oldRGB.match(/\d+/g).map(Number);
+        oldColor = oldColor.map(s => Math.max(s - 10, 0));
+    
+        square.style.backgroundColor = `rgb(${oldColor[0]}, ${oldColor[1]}, ${oldColor[2]})`;
+    }, { passive: false });
 
 }
 
